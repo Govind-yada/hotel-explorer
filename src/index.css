@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #DDA13A #F3E9D8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F3E9D8;
+  color: #1B2635;
+}
+
+/* Perforated postcard edge — the signature visual device.
+   A row of punched dots along the top of each hotel card, like a
+   torn ticket stub, echoing the idea of a "stay pass". */
+.perforated-edge {
+  position: relative;
+}
+.perforated-edge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background-image: radial-gradient(circle, #F3E9D8 3.5px, transparent 3.6px);
+  background-size: 18px 14px;
+  background-position: 9px 0;
+  background-repeat: repeat-x;
+  transform: translateY(-1px);
+}
+
+/* Circular rating stamp, like a postmark */
+.rating-stamp {
+  background-image: repeating-radial-gradient(circle at center, transparent 0, transparent 2px, rgba(27,38,53,0.06) 2px, rgba(27,38,53,0.06) 3px);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fade-up 0.5s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up { animation: none; }
+  html { scroll-behavior: auto; }
+}
